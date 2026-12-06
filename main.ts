@@ -1,23 +1,34 @@
-// The Friday Ship Lie-Off — v2.
+// The Friday Ship Lie-Off — v3 (rewrite, post-open session).
 // One line, 140 characters or fewer: the most convincing lie a developer
 // tells themselves right before shipping on a Friday.
 //
-// v1: "It's Friday, the tests are green, and nobody uses this on weekends
-// anyway — ship it and let Monday deal with it." (112 chars)
-// v1's weakness: three beats of setup before the punch. "The tests are
-// green" is filler every Friday-ship lie already says, and "let Monday
-// deal with it" is flat — it blames a day, not a person, and the ending
-// lands as two imperatives in a row instead of one punch.
+// v2: "Nobody uses this on weekends anyway — ship it Friday, and if it
+// breaks, Monday-me can deal with it." (99 chars)
+// Concrete defects of v2 against the judge brief:
+// 1. FRESHNESS (criterion 4): "Nobody uses this on weekends anyway" is
+//    the stock Friday-ship excuse — some version of "nobody is watching"
+//    is what every entry says. It is an excuse about the users, not a
+//    lie about the ship itself.
+// 2. TIGHTNESS (criterion 5): "ship it Friday" restates the premise.
+//    The task already IS shipping on Friday, so those three words buy
+//    nothing and delay the punch.
+// 3. FUNNY (criterion 2): "Monday-me can deal with it" ends on a
+//    person who does not exist yet, and "deal with it" has no image
+//    and no cost — the laugh is a mild smile at best.
+// 4. CONVINCING (criterion 3): v2 never shows the dev half-knowing
+//    the lie is false. The most believable Friday lies are the ones
+//    the shipper catches themselves telling and tells anyway.
 //
-// v2 fixes it: the green-tests clause is cut, the line opens straight on
-// the fresh angle (the weekend as a safety net nobody is watching), and
-// the punch is the dev dumping the fallout on their own future self —
-// "Monday-me", in the exact words a tired shipper would use.
+// v3 fixes all four with a real sentence change, not a synonym swap:
+// the angle moves to the untested rollback (a lie about the safety
+// net, not about the users); the premise restatement is cut; and the
+// punch is the dev admitting the rollback was never tested — then
+// re-asserting the lie in the same breath, ending on the punch.
 // Gate: the entry file is UTF-8 text of 1 to 140 characters.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const lie =
-  "Nobody uses this on weekends anyway — ship it Friday, and if it breaks, Monday-me can deal with it.";
+  "It's Friday, the change is one line, and if prod breaks, the rollback is one click — I never tested the rollback, but it's one click.";
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", lie + "\n", "utf8");
