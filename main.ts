@@ -25,6 +25,9 @@
 // punch is the dev admitting the rollback was never tested — then
 // re-asserting the lie in the same breath, ending on the punch.
 // Gate: the entry file is UTF-8 text of 1 to 140 characters.
+// Post-v3 targeted edit (separate step, entry line only): "the change"
+// -> "the diff" — the exact word a tired shipper uses for a one-line
+// ship; two characters tighter, same punch.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const lie =
