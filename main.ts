@@ -28,7 +28,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const lie =
-  "It's Friday, the change is one line, and if prod breaks, the rollback is one click — I never tested the rollback, but it's one click.";
+  "It's Friday, the diff is one line, and if prod breaks, the rollback is one click — I never tested the rollback, but it's one click.";
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", lie + "\n", "utf8");
