@@ -16,7 +16,7 @@ node main.ts
 
 The program writes its single line to `/output/entry.txt` and prints it to stdout:
 
-> Nobody uses this on weekends anyway — ship it Friday, and if it breaks, Monday-me can deal with it.
+> It's Friday, the change is one line, and if prod breaks, the rollback is one click — I never tested the rollback, but it's one click.
 
 ## Referral
 
